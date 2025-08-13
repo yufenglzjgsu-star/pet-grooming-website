@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>萌宠洗护 - 给爱宠最温柔的呵护</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        // Tailwind 配置
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF9BB3', // 粉色为主色调
+                        secondary: '#FFC3D8', // 浅粉色为辅助色
+                        accent: '#FF6B9B', // 深粉色为强调色
+                        neutral: '#FFF5F8', // 极浅粉色为中性色
+                        dark: '#5D4037', // 深棕色为文字颜色
+                    },
+                    fontFamily: {
+                        cute: ['"Comic Sans MS"', '"Bubblegum Sans"', 'cursive'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .bg-pattern {
+                background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ff9bb3' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(255, 155, 179, 0.3);
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral text-dark font-cute bg-pattern min-h-screen flex flex-col">
+    <!-- 导航栏 -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <svg class="w-10 h-10 text-primary" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 13a1 1 0 10-2 0v1a1 1 0 102 0v-1zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V8a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                </svg>
+                <h1 class="text-2xl font-bold text-primary text-shadow">萌宠洗护</h1>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="font-medium hover:text-primary transition-colors duration-300">首页</a>
+                <a href="#services" class="font-medium hover:text-primary transition-colors duration-300">服务项目</a>
+                <a href="#products" class="font-medium hover:text-primary transition-colors duration-300">宠物用品</a>
+                <a href="#gallery" class="font-medium hover:text-primary transition-colors duration-300">萌宠展示</a>
+                <a href="#contact" class="font-medium hover:text-primary transition-colors duration-300">联系我们</a>
+            </div>
+            <div class="md:hidden flex items-center">
+                <button id="menu-toggle" class="text-dark hover:text-primary focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </nav>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-2 px-4 shadow-lg absolute w-full">
+            <a href="#home" class="block py-2 hover:text-primary transition-colors duration-300">首页</a>
+            <a href="#services" class="block py-2 hover:text-primary transition-colors duration-300">服务项目</a>
+            <a href="#products" class="block py-2 hover:text-primary transition-colors duration-300">宠物用品</a>
+            <a href="#gallery" class="block py-2 hover:text-primary transition-colors duration-300">萌宠展示</a>
+            <a href="#contact" class="block py-2 hover:text-primary transition-colors duration-300">联系我们</a>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="flex-grow">
+        <!-- 英雄区 -->
+        <section id="home" class="relative overflow-hidden py-16 md:py-24 bg-gradient-to-br from-secondary/30 to-primary/20">
+            <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 text-center md:text-left mb-10 md:mb-0">
+                    <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-dark leading-tight mb-4 text-shadow">
+                        给爱宠最<span class="text-primary">温柔</span>的呵护
+                    </h2>
+                    <p class="text-lg md:text-xl mb-8 max-w-lg mx-auto md:mx-0">
+                        专业宠物洗护服务，让您的萌宠焕然一新，散发可爱魅力
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center md:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#services" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                            <i class="fa fa-paw mr-2"></i> 立即预约
+                        </a>
+                        <a href="#gallery" class="bg-white hover:bg-gray-100 text-primary border-2 border-primary font-medium py-3 px-8 rounded-full shadow-md transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                            <i class="fa fa-camera mr-2"></i> 查看萌宠
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <svg class="w-64 h-64 md:w-80 md:h-80 text-primary" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="currentColor"/>
+                        <path d="M12 6C10.34 6 9 7.34 9 9H15C15 7.34 13.66 6 12 6Z" fill="currentColor"/>
+                        <path d="M12 15C10.34 15 9 16.34 9 18V19C9 19.55 9.45 20 10 20H14C14.55 20 15 19.55 15 19V18C15 16.34 13.66 15 12 15Z" fill="currentColor"/>
+                        <circle cx="8.5" cy="12" r="1.5" fill="currentColor"/>
+                        <circle cx="15.5" cy="12" r="1.5" fill="currentColor"/>
+                    </svg>
+                </div>
+            </div>
+            <!-- 装饰元素 -->
+            <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-primary/20 rounded-full blur-3xl"></div>
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-secondary/30 rounded-full blur-3xl"></div>
+        </section>
+
+        <!-- 服务项目 -->
+        <section id="services" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4 text-shadow">我们的<span class="text-primary">服务项目</span></h2>
+                    <p class="text-lg max-w-2xl mx-auto text-gray-600">为您的爱宠提供最专业、最贴心的洗护服务，让它们时刻保持健康与活力。我们承诺用爱心和耐心对待每一位 furry 顾客。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">
+                            <i class="fa fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">
+                            <i class="fa fa-facebook text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-white">快速链接</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-primary transition-colors duration-300">首页</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-primary transition-colors duration-300">服务项目</a></li>
+                        <li><a href="#products" class="text-gray-400 hover:text-primary transition-colors duration-300">宠物用品</a></li>
+                        <li><a href="#gallery" class="text-gray-400 hover:text-primary transition-colors duration-300">萌宠展示</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-primary transition-colors duration-300">联系我们</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-white">服务项目</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#services" class="text-gray-400 hover:text-primary transition-colors duration-300">基础洗浴</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-primary transition-colors duration-300">造型修剪</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-primary transition-colors duration-300">SPA护理</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-primary transition-colors duration-300">指甲护理</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-primary transition-colors duration-300">健康检查</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-white">订阅我们</h3>
+                    <p class="text-gray-400 mb-4">订阅我们的新闻通讯，获取最新优惠和宠物护理知识</p>
+                    <form class="flex">
+                        <input type="email" placeholder="您的邮箱地址" class="px-4 py-2 rounded-l-full focus:outline-none text-dark w-full" required>
+                        <button type="submit" class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-r-full transition-colors duration-300">
+                            <i class="fa fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 萌宠洗护. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 模态框 -->
+    <div id="modal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col">
+            <div class="flex justify-between items-center p-4 border-b">
+                <h3 class="text-xl font-bold text-dark" id="modal-title">萌宠图片</h3>
+                <button id="close-modal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="flex-grow overflow-auto p-4 flex items-center justify-center" id="modal-content">
+                <img src="" alt="萌宠图片" class="max-w-full max-h-[70vh] object-contain" id="modal-image">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    // 关闭移动端菜单
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+
+        // 模态框功能
+        function openModal(imageUrl) {
+            const modal = document.getElementById('modal');
+            const modalImage = document.getElementById('modal-image');
+            modalImage.src = imageUrl;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('close-modal').addEventListener('click', closeModal);
+
+        // 点击模态框外部关闭
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // 预约表单提交
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('预约成功！我们会尽快联系您确认详情。');
+            this.reset();
+        });
+
+        // 联系表单提交
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('消息发送成功！我们会尽快回复您。');
+            this.reset();
+        });
+
+        // 添加滚动动画
+        window.addEventListener('scroll', function() {
+            const elements = document.querySelectorAll('.card-hover');
+            elements.forEach(element => {
+                const position = element.getBoundingClientRect();
+                if (position.top < window.innerHeight && position.bottom >= 0) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // 初始化动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.card-hover');
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            // 触发一次滚动事件以显示可见元素
+            window.dispatchEvent(new Event('scroll'));
+        });
+    </script>
+</body>
+</html>全方位的洗护服务，让它们保持健康与美丽</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 服务卡片 1 -->
+                    <div class="bg-neutral rounded-2xl shadow-md p-6 card-hover border-2 border-white hover:border-primary/30">
+                        <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                            <i class="fa fa-shower text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-4 text-dark">基础洗浴</h3>
+                        <p class="text-gray-600 text-center mb-6">温和沐浴露清洁，去除污垢和异味，让宠物清爽舒适</p>
+                        <div class="text-center">
+                            <span class="text-primary font-bold text-xl">¥88起</span>
+                        </div>
+                    </div>
+                    <!-- 服务卡片 2 -->
+                    <div class="bg-neutral rounded-2xl shadow-md p-6 card-hover border-2 border-white hover:border-primary/30">
+                        <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                            <i class="fa fa-scissors text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-4 text-dark">造型修剪</h3>
+                        <p class="text-gray-600 text-center mb-6">专业造型师设计，根据宠物品种和主人喜好打造个性造型</p>
+                        <div class="text-center">
+                            <span class="text-primary font-bold text-xl">¥158起</span>
+                        </div>
+                    </div>
+                    <!-- 服务卡片 3 -->
+                    <div class="bg-neutral rounded-2xl shadow-md p-6 card-hover border-2 border-white hover:border-primary/30">
+                        <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                            <i class="fa fa-paint-brush text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-4 text-dark">SPA护理</h3>
+                        <p class="text-gray-600 text-center mb-6">深层清洁、滋养毛发，舒缓宠物压力，提升皮肤健康</p>
+                        <div class="text-center">
+                            <span class="text-primary font-bold text-xl">¥228起</span>
+                        </div>
+                    </div>
+                    <!-- 服务卡片 4 -->
+                    <div class="bg-neutral rounded-2xl shadow-md p-6 card-hover border-2 border-white hover:border-primary/30">
+                        <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                            <i class="fa fa-paw text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-4 text-dark">指甲护理</h3>
+                        <p class="text-gray-600 text-center mb-6">修剪指甲、打磨，防止指甲过长导致的不适和健康问题</p>
+                        <div class="text-center">
+                            <span class="text-primary font-bold text-xl">¥58起</span>
+                        </div>
+                    </div>
+                    <!-- 服务卡片 5 -->
+                    <div class="bg-neutral rounded-2xl shadow-md p-6 card-hover border-2 border-white hover:border-primary/30">
+                        <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                            <i class="fa fa-heartbeat text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-4 text-dark">健康检查</h3>
+                        <p class="text-gray-600 text-center mb-6">基础健康评估，检查皮肤、毛发、耳朵等部位的健康状况</p>
+                        <div class="text-center">
+                            <span class="text-primary font-bold text-xl">¥38起</span>
+                        </div>
+                    </div>
+                    <!-- 服务卡片 6 -->
+                    <div class="bg-neutral rounded-2xl shadow-md p-6 card-hover border-2 border-white hover:border-primary/30">
+                        <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                            <i class="fa fa-gift text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-4 text-dark">套餐服务</h3>
+                        <p class="text-gray-600 text-center mb-6">组合多种服务，享受更多优惠，为宠物提供全面护理</p>
+                        <div class="text-center">
+                            <span class="text-primary font-bold text-xl">¥298起</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 预约区域 -->
+        <section class="py-16 bg-gradient-to-r from-primary/10 to-secondary/20">
+            <div class="container mx-auto px-4">
+                <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-lg p-8 border-2 border-primary/20">
+                    <h2 class="text-2xl font-bold text-center mb-6 text-dark">立即<span class="text-primary">预约</span>服务</h2>
+                    <form id="booking-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="owner-name" class="block text-sm font-medium text-gray-700 mb-1">您的姓名</label>
+                                <input type="text" id="owner-name" name="owner-name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-300" placeholder="请输入您的姓名">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">联系电话</label>
+                                <input type="tel" id="phone" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-300" placeholder="请输入您的电话">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="pet-name" class="block text-sm font-medium text-gray-700 mb-1">宠物名称</label>
+                                <input type="text" id="pet-name" name="pet-name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-300" placeholder="请输入宠物名称">
+                            </div>
+                            <div>
+                                <label for="pet-type" class="block text-sm font-medium text-gray-700 mb-1">宠物类型</label>
+                                <select id="pet-type" name="pet-type" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-300 bg-white appearance-none">
+                                    <option value="">请选择宠物类型</option>
+                                    <option value="dog">狗狗</option>
+                                    <option value="cat">猫咪</option>
+                                    <option value="other">其他宠物</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="service-type" class="block text-sm font-medium text-gray-700 mb-1">服务项目</label>
+                                <select id="service-type" name="service-type" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-300 bg-white appearance-none">
+                                    <option value="">请选择服务项目</option>
+                                    <option value="bath">基础洗浴</option>
+                                    <option value="groom">造型修剪</option>
+                                    <option value="spa">SPA护理</option>
+                                    <option value="nails">指甲护理</option>
+                                    <option value="health">健康检查</option>
+                                    <option value="package">套餐服务</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="booking-date" class="block text-sm font-medium text-gray-700 mb-1">预约日期</label>
+                                <input type="date" id="booking-date" name="booking-date" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-300">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">备注信息</label>
+                            <textarea id="message" name="message" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-300" placeholder="请输入其他需要说明的信息"></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center mx-auto">
+                                <i class="fa fa-calendar-check-o mr-2"></i> 确认预约
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 宠物用品 -->
+        <section id="products" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4 text-shadow">精选<span class="text-primary">宠物用品</span></h2>
+                    <p class="text-lg max-w-2xl mx-auto text-gray-600">为您的爱宠提供优质的护理产品，让它们时刻保持健康与美丽</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- 产品卡片 1 -->
+                    <div class="bg-neutral rounded-2xl shadow-md overflow-hidden card-hover border-2 border-white hover:border-primary/30">
+                        <div class="h-48 bg-primary/10 flex items-center justify-center">
+                            <svg class="w-32 h-32 text-primary" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 2H18C19.1046 2 20 2.89543 20 4V20C20 21.1046 19.1046 22 18 22H6C4.89543 22 4 21.1046 4 20V4C4 2.89543 4.89543 2 6 2Z" fill="currentColor"/>
+                                <path d="M12 6C13.6569 6 15 7.34315 15 9C15 10.6569 13.6569 12 12 12C10.3431 12 9 10.6569 9 9C9 7.34315 10.3431 6 12 6Z" fill="currentColor"/>
+                                <path d="M17 14H7C6.44772 14 6 14.4477 6 15C6 15.5523 6.44772 16 7 16H17C17.5523 16 18 15.5523 18 15C18 14.4477 17.5523 14 17 14Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold mb-2 text-dark">宠物沐浴露</h3>
+                            <p class="text-gray-600 mb-4 text-sm">温和配方，深层清洁，保持宠物毛发柔顺亮泽</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-primary font-bold text-lg">¥68</span>
+                                <button class="bg-primary hover:bg-primary/90 text-white font-medium py-2 px-4 rounded-full shadow transition-all duration-300 transform hover:scale-105">
+                                    <i class="fa fa-shopping-cart mr-1"></i> 购买
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 产品卡片 2 -->
+                    <div class="bg-neutral rounded-2xl shadow-md overflow-hidden card-hover border-2 border-white hover:border-primary/30">
+                        <div class="h-48 bg-primary/10 flex items-center justify-center">
+                            <svg class="w-32 h-32 text-primary" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 8C10.3431 8 9 9.34315 9 11C9 12.6569 10.3431 14 12 14C13.6569 14 15 12.6569 15 11C15 9.34315 13.6569 8 12 8Z" fill="currentColor"/>
+                                <path d="M16 6C16 6 14.5 4 12 4C9.5 4 8 6 8 6V5C8 3.34315 9.34315 2 11 2H13C14.6569 2 16 3.34315 16 5V6Z" fill="currentColor"/>
+                                <path d="M16 18C16 18 14.5 20 12 20C9.5 20 8 18 8 18V17C8 15.3431 9.34315 14 11 14H13C14.6569 14 16 15.3431 16 17V18Z" fill="currentColor"/>
+                                <path d="M6 10C6 8.89543 6.89543 8 8 8H16C17.1046 8 18 8.89543 18 10V14C18 15.1046 17.1046 16 16 16H8C6.89543 16 6 15.1046 6 14V10Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold mb-2 text-dark">宠物梳子</h3>
+                            <p class="text-gray-600 mb-4 text-sm">不锈钢梳齿，有效去除浮毛，促进血液循环</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-primary font-bold text-lg">¥38</span>
+                                <button class="bg-primary hover:bg-primary/90 text-white font-medium py-2 px-4 rounded-full shadow transition-all duration-300 transform hover:scale-105">
+                                    <i class="fa fa-shopping-cart mr-1"></i> 购买
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 产品卡片 3 -->
+                    <div class="bg-neutral rounded-2xl shadow-md overflow-hidden card-hover border-2 border-white hover:border-primary/30">
+                        <div class="h-48 bg-primary/10 flex items-center justify-center">
+                            <svg class="w-32 h-32 text-primary" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 8H17V4C17 2.89543 16.1046 2 15 2H9C7.89543 2 7 2.89543 7 4V8H4C2.89543 8 2 8.89543 2 10V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V10C22 8.89543 21.1046 8 20 8Z" fill="currentColor"/>
+                                <path d="M12 17C13.6569 17 15 15.6569 15 14C15 12.3431 13.6569 11 12 11C10.3431 11 9 12.3431 9 14C9 15.6569 10.3431 17 12 17Z" fill="currentColor"/>
+                                <path d="M17 10H7V8H17V10Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold mb-2 text-dark">宠物窝垫</h3>
+                            <p class="text-gray-600 mb-4 text-sm">柔软舒适，保暖透气，给宠物一个温馨的休息空间</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-primary font-bold text-lg">¥98</span>
+                                <button class="bg-primary hover:bg-primary/90 text-white font-medium py-2 px-4 rounded-full shadow transition-all duration-300 transform hover:scale-105">
+                                    <i class="fa fa-shopping-cart mr-1"></i> 购买
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 产品卡片 4 -->
+                    <div class="bg-neutral rounded-2xl shadow-md overflow-hidden card-hover border-2 border-white hover:border-primary/30">
+                        <div class="h-48 bg-primary/10 flex items-center justify-center">
+                            <svg class="w-32 h-32 text-primary" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17 3H7C5.34315 3 4 4.34315 4 6V18C4 19.6569 5.34315 21 7 21H17C18.6569 21 20 19.6569 20 18V6C20 4.34315 18.6569 3 17 3Z" fill="currentColor"/>
+                                <path d="M16 10H8V14H16V10Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold mb-2 text-dark">宠物香波</h3>
+                            <p class="text-gray-600 mb-4 text-sm">天然植物成分，持久留香，温和不刺激</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-primary font-bold text-lg">¥58</span>
+                                <button class="bg-primary hover:bg-primary/90 text-white font-medium py-2 px-4 rounded-full shadow transition-all duration-300 transform hover:scale-105">
+                                    <i class="fa fa-shopping-cart mr-1"></i> 购买
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 萌宠展示 -->
+        <section id="gallery" class="py-16 bg-neutral">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4 text-shadow">萌宠<span class="text-primary">展示</span></h2>
+                    <p class="text-lg max-w-2xl mx-auto text-gray-600">来看看我们服务过的可爱宠物们，每一只都是我们的小明星</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <!-- 萌宠图片 1 -->
+                    <div class="aspect-square bg-primary/10 rounded-xl overflow-hidden shadow-md flex items-center justify-center card-hover cursor-pointer" onclick="openModal('https://via.placeholder.com/400/FF9BB3/FFFFFF?text=可爱狗狗1')">
+                        <svg class="w-24 h-24 text-primary" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="currentColor"/>
+                            <path d="M12 6C10.34 6 9 7.34 9 9H15C15 7.34 13.66 6 12 6Z" fill="currentColor"/>
+                            <path d="M12 15C10.34 15 9 16.34 9 18V19C9 19.55 9.45 20 10 20H14C14.55 20 15 19.55 15 19V18C15 16.34 13.66 15 12 15Z" fill="currentColor"/>
+                            <circle cx="8.5" cy="12" r="1.5" fill="currentColor"/>
+                            <circle cx="15.5" cy="12" r="1.5" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <!-- 萌宠图片 2 -->
+                    <div class="aspect-square bg-primary/10 rounded-xl overflow-hidden shadow-md flex items-center justify-center card-hover cursor-pointer" onclick="openModal('https://via.placeholder.com/400/FF9BB3/FFFFFF?text=可爱猫咪1')">
+                        <svg class="w-24 h-24 text-primary" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="currentColor"/>
+                            <path d="M9.5 13.5C9.5 12.12 10.62 11 12 11C13.38 11 14.5 12.12 14.5 13.5C14.5 14.88 13.38 16 12 16C10.62 16 9.5 14.88 9.5 13.5Z" fill="currentColor"/>
+                            <path d="M8 8C8 8.55 8.45 9 9 9H15C15.55 9 16 8.55 16 8C16 7.45 15.55 7 15 7H9C8.45 7 8 7.45 8 8Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <!-- 萌宠图片 3 -->
+                    <div class="aspect-square bg-primary/10 rounded-xl overflow-hidden shadow-md flex items-center justify-center card-hover cursor-pointer" onclick="openModal('https://via.placeholder.com/400/FF9BB3/FFFFFF?text=可爱狗狗2')">
+                        <svg class="w-24 h-24 text-primary" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="currentColor"/>
+                            <path d="M12 6C10.34 6 9 7.34 9 9H15C15 7.34 13.66 6 12 6Z" fill="currentColor"/>
+                            <path d="M12 15C10.34 15 9 16.34 9 18V19C9 19.55 9.45 20 10 20H14C14.55 20 15 19.55 15 19V18C15 16.34 13.66 15 12 15Z" fill="currentColor"/>
+                            <circle cx="8.5" cy="12" r="1.5" fill="currentColor"/>
+                            <circle cx="15.5" cy="12" r="1.5" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <!-- 萌宠图片 4 -->
+                    <div class="aspect-square bg-primary/10 rounded-xl overflow-hidden shadow-md flex items-center justify-center card-hover cursor-pointer" onclick="openModal('https://via.placeholder.com/400/FF9BB3/FFFFFF?text=可爱猫咪2')">
+                        <svg class="w-24 h-24 text-primary" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="currentColor"/>
+                            <path d="M9.5 13.5C9.5 12.12 10.62 11 12 11C13.38 11 14.5 12.12 14.5 13.5C14.5 14.88 13.38 16 12 16C10.62 16 9.5 14.88 9.5 13.5Z" fill="currentColor"/>
+                            <path d="M8 8C8 8.55 8.45 9 9 9H15C15.55 9 16 8.55 16 8C16 7.45 15.55 7 15 7H9C8.45 7 8 7.45 8 8Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <!-- 萌宠图片 5 -->
+                    <div class="aspect-square bg-primary/10 rounded-xl overflow-hidden shadow-md flex items-center justify-center card-hover cursor-pointer" onclick="openModal('https://via.placeholder.com/400/FF9BB3/FFFFFF?text=可爱狗狗3')">
+                        <svg class="w-24 h-24 text-primary" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="currentColor"/>
+                            <path d="M12 6C10.34 6 9 7.34 9 9H15C15 7.34 13.66 6 12 6Z" fill="currentColor"/>
+                            <path d="M12 15C10.34 15 9 16.34 9 18V19C9 19.55 9.45 20 10 20H14C14.55 20 15 19.55 15 19V18C15 16.34 13.66 15 12 15Z" fill="currentColor"/>
+                            <circle cx="8.5" cy="12" r="1.5" fill="currentColor"/>
+                            <circle cx="15.5" cy="12" r="1.5" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <!-- 萌宠图片 6 -->
+                    <div class="aspect-square bg-primary/10 rounded-xl overflow-hidden shadow-md flex items-center justify-center card-hover cursor-pointer" onclick="openModal('https://via.placeholder.com/400/FF9BB3/FFFFFF?text=可爱猫咪3')">
+                        <svg class="w-24 h-24 text-primary" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="currentColor"/>
+                            <path d="M9.5 13.5C9.5 12.12 10.62 11 12 11C13.38 11 14.5 12.12 14.5 13.5C14.5 14.88 13.38 16 12 16C10.62 16 9.5 14.88 9.5 13.5Z" fill="currentColor"/>
+                            <path d="M8 8C8 8.55 8.45 9 9 9H15C15.55 9 16 8.55 16 8C16 7.45 15.55 7 15 7H9C8.45 7 8 7.45 8 8Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <!-- 萌宠图片 7 -->
+                    <div class="aspect-square bg-primary/10 rounded-xl overflow-hidden shadow-md flex items-center justify-center card-hover cursor-pointer" onclick="openModal('https://via.placeholder.com/400/FF9BB3/FFFFFF?text=可爱狗狗4')">
+                        <svg class="w-24 h-24 text-primary" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="currentColor"/>
+                            <path d="M12 6C10.34 6 9 7.34 9 9H15C15 7.34 13.66 6 12 6Z" fill="currentColor"/>
+                            <path d="M12 15C10.34 15 9 16.34 9 18V19C9 19.55 9.45 20 10 20H14C14.55 20 15 19.55 15 19V18C15 16.34 13.66 15 12 15Z" fill="currentColor"/>
+                            <circle cx="8.5" cy="12" r="1.5" fill="currentColor"/>
+                            <circle cx="15.5" cy="12" r="1.5" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <!-- 萌宠图片 8 -->
+                    <div class="aspect-square bg-primary/10 rounded-xl overflow-hidden shadow-md flex items-center justify-center card-hover cursor-pointer" onclick="openModal('https://via.placeholder.com/400/FF9BB3/FFFFFF?text=可爱猫咪4')">
+                        <svg class="w-24 h-24 text-primary" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="currentColor"/>
+                            <path d="M9.5 13.5C9.5 12.12 10.62 11 12 11C13.38 11 14.5 12.12 14.5 13.5C14.5 14.88 13.38 16 12 16C10.62 16 9.5 14.88 9.5 13.5Z" fill="currentColor"/>
+                            <path d="M8 8C8 8.55 8.45 9 9 9H15C15.55 9 16 8.55 16 8C16 7.45 15.55 7 15 7H9C8.45 7 8 7.45 8 8Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系我们 -->
+        <section id="contact" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto bg-neutral rounded-2xl shadow-lg overflow-hidden border-2 border-primary/20">
+                    <div class="grid grid-cols-1 md:grid-cols-2">
+                        <div class="p-8 md:p-12">
+                            <h2 class="text-2xl font-bold mb-6 text-dark">联系<span class="text-primary">我们</span></h2>
+                            <p class="text-gray-600 mb-8">如果您有任何问题或建议，欢迎随时联系我们，我们将竭诚为您服务</p>
+                            <div class="space-y-6">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fa fa-map-marker text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold mb-1 text-dark">地址</h3>
+                                        <p class="text-gray-600">上海市浦东新区张江高科技园区博云路2号</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fa fa-phone text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold mb-1 text-dark">电话</h3>
+                                        <p class="text-gray-600">021-5555-8888</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fa fa-envelope text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold mb-1 text-dark">邮箱</h3>
+                                        <p class="text-gray-600">service@mengchongxihu.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fa fa-clock-o text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold mb-1 text-dark">营业时间</h3>
+                                        <p class="text-gray-600">周一至周日 9:00-20:00</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-8 flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-primary/20 hover:bg-primary/30 text-primary rounded-full flex items-center justify-center transition-colors duration-300">
+                                    <i class="fa fa-weixin"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-primary/20 hover:bg-primary/30 text-primary rounded-full flex items-center justify-center transition-colors duration-300">
+                                    <i class="fa fa-weibo"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-primary/20 hover:bg-primary/30 text-primary rounded-full flex items-center justify-center transition-colors duration-300">
+                                    <i class="fa fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-primary/20 hover:bg-primary/30 text-primary rounded-full flex items-center justify-center transition-colors duration-300">
+                                    <i class="fa fa-facebook"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="bg-primary/10 p-8 md:p-12 flex flex-col justify-center">
+                            <h2 class="text-2xl font-bold mb-6 text-dark">发送<span class="text-primary">消息</span></h2>
+                            <form id="contact-form" class="space-y-6">
+                                <div>
+                                    <label for="contact-name" class="block text-sm font-medium text-gray-700 mb-1">您的姓名</label>
+                                    <input type="text" id="contact-name" name="contact-name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-300" placeholder="请输入您的姓名">
+                                </div>
+                                <div>
+                                    <label for="contact-email" class="block text-sm font-medium text-gray-700 mb-1">电子邮箱</label>
+                                    <input type="email" id="contact-email" name="contact-email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-300" placeholder="请输入您的邮箱">
+                                </div>
+                                <div>
+                                    <label for="contact-subject" class="block text-sm font-medium text-gray-700 mb-1">主题</label>
+                                    <input type="text" id="contact-subject" name="contact-subject" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-300" placeholder="请输入消息主题">
+                                </div>
+                                <div>
+                                    <label for="contact-message" class="block text-sm font-medium text-gray-700 mb-1">消息内容</label>
+                                    <textarea id="contact-message" name="contact-message" rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-300" placeholder="请输入您的消息内容"></textarea>
+                                </div>
+                                <button type="submit" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105 self-start">
+                                    <i class="fa fa-paper-plane mr-2"></i> 发送消息
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 13a1 1 0 10-2 0v1a1 1 0 102 0v-1zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V8a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                        </svg>
+                        <h3 class="text-xl font-bold text-white text-shadow">萌宠洗护</h3>
+                    </div>
+                    <p class="text-gray-400 mb-6">为您的爱宠提供
